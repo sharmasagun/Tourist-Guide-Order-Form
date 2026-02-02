@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kathmandu Valley Entertainment Guide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Kathmandu Valley</h1>
+        <p>Your Gateway to the Himalayas - Entertainment Guide</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Page 1: Landing Page -->
+        <div id="landing-page">
+            <h2>Discover the City of Temples</h2>
+            <p class="hero-text">
+                From the bustling streets of Thamel to the serene Swayambhunath Stupa, 
+                Kathmandu offers an experience like no other. Don't miss out on the best 
+                food, festivals, and hidden gems.
+            </p>
+
+            <div class="image-gallery">
+                <img src="temple1.jpeg" alt="Historic Temple in Kathmandu" class="gallery-img">
+                <img src="mt.everest.jpg" alt="Mountain View" class="gallery-img">
+                <img src="du.jpg" alt="Kathmandu" class="gallery-img">
+            </div>
+
+            <div style="margin: 30px 0;">
+                
+                <svg width="100" height="50" viewBox="0 0 100 50">
+                    <path d="M0,50 L25,10 L50,50 L75,20 L100,50" fill="none" stroke="#D9381E" stroke-width="2"/>
+                </svg>
+            </div>
+            <p>Get the official 2024 Entertainment Guide today!</p>
+            <button class="btn" onclick="showOrderForm()">Order Guide Now</button>
+        </div>
+
+        <!-- Page 2: Order Form -->
+        <div id="order-page">
+            <button class="btn-secondary" onclick="showLandingPage()" style="margin-bottom: 20px;">&larr; Back to Home</button>
+            
+            <form id="guideForm" action="mailto:ssharma7@caldwell.edu" method="post" enctype="text/plain" onsubmit="return validateForm()">
+                
+                
+                <div class="form-inputs">
+                    
+                    
+                    <fieldset>
+                        <legend>Select Your Guide</legend>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="guideType" value="15.00" onchange="calculateTotal()" required>
+                                <strong>Essential Pocket Guide</strong> ($15.00)
+                                <br><small>Best for quick trips. Includes restaurant list.</small>
+                            </label>
+                        </div>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="guideType" value="25.00" onchange="calculateTotal()">
+                                <strong>Ultimate Valley Explorer + Maps</strong> ($25.00)
+                                <br><small>Includes topographic maps of Nagarkot & Dhulikhel.</small>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    
+                    <fieldset>
+                        <legend>Shipping Method</legend>
+                        <select id="shippingMethod" name="shippingMethod" onchange="calculateTotal()" required>
+                            <option value="">-- Select Shipping --</option>
+                            <option value="5.00">Standard Ground (5-7 Days) - $5.00</option>
+                            <option value="12.00">Priority Air (2-3 Days) - $12.00</option>
+                            <option value="25.00">Overnight Express - $25.00</option>
+                        </select>
+                    </fieldset>
+
+                 
+                    <fieldset>
+                        <legend>Shipping Address</legend>
+                        <div class="form-group">
+                            <label>Full Name:</label>
+                            <input type="text" id="shipName" name="shipName">
+                        </div>
+                        <div class="form-group">
+                            <label>Street Address:</label>
+                            <input type="text" id="shipAddress" name="shipAddress">
+                        </div>
+                        <div class="form-group">
+                            <label>City:</label>
+                            <input type="text" id="shipCity" name="shipCity">
+                        </div>
+                        <div class="form-group">
+                            <label>State:</label>
+                            <input type="text" id="shipState" name="shipState">
+                        </div>
+                        <div class="form-group">
+                            <label>Zip Code:</label>
+                            <input type="text" id="shipZip" name="shipZip">
+                        </div>
+                    </fieldset>
+
+                    
+                    <fieldset>
+                        <legend>Billing Address</legend>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="sameAsShip" onchange="copyAddress()"> 
+                                <span style="color: var(--primary-color);">Same as Shipping Address</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name:</label>
+                            <input type="text" id="billName" name="billName">
+                        </div>
+                        <div class="form-group">
+                            <label>Street Address:</label>
+                            <input type="text" id="billAddress" name="billAddress">
+                        </div>
+                        <div class="form-group">
+                            <label>City:</label>
+                            <input type="text" id="billCity" name="billCity">
+                        </div>
+                        <div class="form-group">
+                            <label>State:</label>
+                            <input type="text" id="billState" name="billState">
+                        </div>
+                        <div class="form-group">
+                            <label>Zip Code:</label>
+                            <input type="text" id="billZip" name="billZip">
+                        </div>
+                    </fieldset>
+
+                    
+                    <fieldset>
+                        <legend>Payment Details</legend>
+                        <div class="form-group">
+                            <label>Card Type:</label>
+                            <label style="display:inline-block; margin-right:15px;"><input type="radio" name="cardType" value="Visa"> Visa</label>
+                            <label style="display:inline-block; margin-right:15px;"><input type="radio" name="cardType" value="MasterCard"> MasterCard</label>
+                            <label style="display:inline-block;"><input type="radio" name="cardType" value="Amex"> Amex</label>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number:</label>
+                            <input type="text" id="cardNumber" name="cardNumber" placeholder="xxxx-xxxx-xxxx-xxxx" maxlength="19">
+                        </div>
+                        <div class="form-group">
+                            <label>Exp Date (MM/YY):</label>
+                            <input type="text" id="cardExp" name="cardExp" placeholder="MM/YY" style="width: 100px;">
+                        </div>
+                    </fieldset>
+
+                </div>
+
+              
+                <div class="summary-wrapper">
+                    <div class="summary-panel">
+                        <h3 style="margin-top:0; border-bottom: 2px solid var(--primary-color); padding-bottom:10px;">Order Summary</h3>
+                        
+                        <div class="summary-row">
+                            <span>Guide Price:</span>
+                            <span id="displayPrice">$0.00</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="displayShipping">$0.00</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="displaySubtotal">$0.00</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Tax (6%):</span>
+                            <span id="displayTax">$0.00</span>
+                        </div>
+
+                        <div class="total-row summary-row">
+                            <span>TOTAL:</span>
+                            <span id="displayTotal">$0.00</span>
+                        </div>
+                        
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 20px;">
+                            *Clicking "Complete Order" will launch your email client.
+                        </p>
+                        <button type="submit" class="btn" style="width: 100%; font-size: 1rem;">Complete Order</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+   
+    <script src="script.js"></script>
+</body>
+</html>
